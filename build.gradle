@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.0'   // latest stable Spring Boot
+    id 'io.spring.dependency-management' version '1.1.0'
+    id 'war' // enable WAR packaging if you want external Tomcat deployment
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'Demo project for Spring Boot with Tomcat'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17) // JDK version (17 recommended)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+tasks.named('test') {
+    useJUnitPlatform()
+}
